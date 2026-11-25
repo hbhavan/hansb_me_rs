@@ -1,19 +1,17 @@
-use crate::components::*;
 use dioxus::prelude::*;
+
+use super::*;
 
 #[component]
 pub fn Home() -> Element {
     rsx! {
-        Section { text: "Full-Stack Software Development" }
-
-        pre {
-            code { class: "language-rs",
-                {
-                    r#"
-                                let mut v = vec![0, 1, 2];
-                                println!("{}", v);
-                                "#
-                }
+        Headshot {}
+        Bio {}
+        div { id: "home-info",
+            div { Experience {} }
+            div { id: "home-skills-contact",
+                SkillSet {}
+                ContactInfo {}
             }
         }
     }

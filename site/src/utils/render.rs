@@ -9,4 +9,4 @@ pub trait RenderMut {
 }
 
 pub mod markdown;
-pub mod set_game;
+pub mod project;

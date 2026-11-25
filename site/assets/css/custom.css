@@ -6,3 +6,22 @@
     flex-flow: column;
     min-height: 100vh;
 }
+
+/* Home Page */
+#home-headshot {
+    display: flex;
+}
+
+#home-headshot>img {
+    width: 10rem;
+    height: 10rem;
+}
+
+#home-headshot * h1 {
+    margin-bottom: 0rem;
+}
+
+#home-headshot * h3 {
+    color: var(--text-color);
+    margin-top: 0rem;
+}

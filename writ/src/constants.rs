@@ -1,4 +1,6 @@
-#[derive(Clone, Debug, PartialEq)]
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum ProgrammingLanguage {
     CPlusPlus,
     CSharp,
@@ -8,9 +10,18 @@ pub enum ProgrammingLanguage {
     Javascript,
     SQL,
     Typescript,
-    None
+    NoLang
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Technology {
+    Azure,
+    Docker,
+    Dotnet,
+    MongoDB,
+    React,
+    RestAPI,
 }
 
 pub mod programming_language;
-
-pub use programming_language::*;
+pub mod technology;

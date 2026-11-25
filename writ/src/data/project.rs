@@ -1,50 +1,33 @@
-use core::option::Option::None;
-use std::ops::{Deref};
-
 use chrono::NaiveDate;
-use dioxus::prelude::*;
 
-use writ::data::{markdown::*};
-use crate::{
-    components::{Listable, Listing},
-    data::{searchable::{SearchItem, Searchable}, skill::Skill},
-    layout::Route,
-    pages::projects::content::{
-        rpc_bot::RPCBot,
-        rpc_gg::RPCGG,
-        set_game::{SetGame},
-        test::TestProject},
-};
+use crate::data::{
+    canda_solutions::CandaSolutions,
+    capgemini::Capgemini,
+    cognizant::Cognizant,
+    markdown::MarkdownContent,
+    rpc_bot::RPCBot,
+    rpc_gg::RPCGG,
+    set_game::SetGame,
+    skill::Skill,
+    test::TestProject};
+
+#[derive(Clone, PartialEq)]
+pub struct ProjectId(pub &'static str);
 
 #[derive(Clone)]
 pub struct Project {
-    project_id: String,
+    project_id: ProjectId,
     pub title: String,
     pub link: Option<String>,
     pub project_type: ProjectType,
     pub skills: Vec<Skill>,
     pub status: Status,
     pub desc: MarkdownContent,
-    pub content: Option<Element>
 }
 
 impl Project {
-    pub fn id(&self) -> String {
+    pub fn id(&self) -> ProjectId {
         self.project_id.clone()
-    }
-
-    pub fn get_listing(project_data: &dyn ProjectData) -> (Listing, Vec<Skill>) {
-        let project_id = project_data.project_id();
-        let title = project_data.title();
-        let skills = project_data.skills();
-
-        let listing = Listing::new(
-            project_id.clone(),
-            title,
-            Route::ProjectContent { project_id },
-        );
-
-        (listing, skills)
     }
 
     pub fn from_project_data(project_data: &dyn ProjectData) -> Self {
@@ -55,7 +38,6 @@ impl Project {
         let skills = project_data.skills();
         let status = project_data.status();
         let desc = MarkdownContent::from_string(&project_data.desc());
-        let content = project_data.render_project();
 
         Self {
             project_id,
@@ -65,8 +47,19 @@ impl Project {
             project_type,
             skills,
             status,
-            content
         }
+    }
+
+    pub fn get_projects() -> Vec<Box<dyn ProjectData>> {
+        vec![
+            Box::new(CandaSolutions),
+            Box::new(Capgemini),
+            Box::new(Cognizant),
+            Box::new(RPCBot),
+            Box::new(RPCGG),
+            Box::new(SetGame),
+            Box::new(TestProject),
+        ]
     }
 }
 
@@ -95,7 +88,7 @@ pub enum Status {
 }
 
 pub trait ProjectData {
-    fn project_id(&self) -> String;
+    fn project_id(&self) -> ProjectId;
 
     fn title(&self) -> String;
 
@@ -113,7 +106,9 @@ pub trait ProjectData {
 
     fn desc(&self) -> String;
 
-    fn render_project(&self) -> Option<Element> { None }
+    fn custom_render(&self) -> Option<()> {
+        None
+    }
 }
 
 impl Status {
@@ -136,53 +131,18 @@ impl Status {
     }
 }
 
-impl Listable for (Listing, Vec<Skill>) {
-    fn key(&self) -> String {
-        self.0.key()
-    }
+pub const CANDA_SOLUTIONS: ProjectId = ProjectId("canda_solutions");
+pub const CAPGEMINI: ProjectId = ProjectId("capgemini");
+pub const COGNIZANT: ProjectId = ProjectId("cognizant");
+pub const RPC_BOT: ProjectId = ProjectId("rpc_bot");
+pub const RPC_GG: ProjectId = ProjectId("rpc_gg");
+pub const TEST_PROJECT: ProjectId = ProjectId("test");
+pub const SET_GAME: ProjectId = ProjectId("set_game");
 
-    fn to_listing(&self) -> Listing {
-        self.0.clone()
-    }
-}
-
-impl SearchItem for (Listing, Vec<Skill>) {
-    fn text(&self) -> &String {
-        &self.0.title
-    }
-
-    fn value(&self) -> String {
-        self.0.id().to_string()
-    }
-}
-
-impl Searchable for (Listing, Vec<Skill>) { }
-
-pub fn projects() -> Vec<Box<dyn ProjectData>> {
-    vec![
-        Box::new(RPCBot),
-        Box::new(RPCGG),
-        Box::new(TestProject),
-        Box::new(SetGame),
-    ]
-}
-
-pub fn project_listings() -> Vec<(Listing, Vec<Skill>)> {
-    projects()
-        .iter()
-        .map(|x| Project::get_listing(x.deref()))
-        .collect()
-}
-
-
-pub fn get_project_by_id(project_id: String) -> Option<Project> {
-    projects()
-        .iter()
-        .find(|x| x.project_id() == project_id)
-        .map(|x| Project::from_project_data(x.deref()))
-}
-
-mod rpc_bot;
-mod rpc_gg;
+pub mod canda_solutions;
+pub mod capgemini;
+pub mod cognizant;
+pub mod rpc_bot;
+pub mod rpc_gg;
 pub mod set_game;
-mod test;
+pub mod test;

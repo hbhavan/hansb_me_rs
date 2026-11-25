@@ -1,10 +1,12 @@
-use super::*;
+use super::ProjectData;
+use crate::constants::*;
+use crate::data::*;
 
 pub struct RPCBot;
 
 impl ProjectData for RPCBot {
-    fn project_id(&self) -> String {
-        String::from("rpc_bot")
+    fn project_id(&self) -> ProjectId {
+        RPC_BOT
     }
 
     fn title(&self) -> String {
@@ -13,7 +15,7 @@ impl ProjectData for RPCBot {
 
     fn skills(&self) -> Vec<Skill> {
         use Skill::*;
-        vec![Dotnet, SQL]
+        vec![Tech(Technology::Dotnet), Language(ProgrammingLanguage::CSharp), Language(ProgrammingLanguage::SQL)]
     }
 
     fn status(&self) -> Status {

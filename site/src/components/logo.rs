@@ -4,9 +4,9 @@ use dioxus::prelude::*;
 pub fn Logo() -> Element {
     rsx! {
         div { class: "logo",
-            span { class: "text-purple", "H" }
-            span { class: "text-gold", "B" }
-            span { class: "text-blue", ".me" }
+            span { class: "text-purple", "HB" }
+            span { class: "text-blue", "." }
+            span { class: "text-gold", "me" }
         }
     }
 }

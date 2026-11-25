@@ -1,6 +1,8 @@
 use dioxus::prelude::*;
+use writ::data::Project;
+use std::ops::Deref;
 
-use crate::{pages::projects::content::{get_project_by_id}, utils::render::Render};
+use crate::utils::render::*;
 
 #[component]
 pub fn ProjectContent(project_id: String) -> Element {
@@ -14,12 +16,7 @@ pub fn ProjectContent(project_id: String) -> Element {
                 div {
                     //Menu { menu }
                 }
-                match p.content {
-                    Some(c) => c,
-                    None => rsx! {
-                        article { {p.desc.render()} }
-                    },
-                }
+                {p.render()}
                 div {}
             }
         }
@@ -29,3 +26,11 @@ pub fn ProjectContent(project_id: String) -> Element {
         }
     }
 }
+
+fn get_project_by_id(project_id: String) -> Option<Project> {
+    Project::get_projects()
+        .iter()
+        .find(|x| x.project_id().0 == project_id.as_str())
+        .map(|x| Project::from_project_data(x.deref()))
+}
+

@@ -1,13 +1,11 @@
-use crate::pages::projects::content::ProjectData;
+use super::ProjectData;
 use crate::data::*;
-
-
 
 pub struct TestProject;
 
 impl ProjectData for TestProject {
-    fn project_id(&self) -> String {
-        String::from("test")
+    fn project_id(&self) -> ProjectId {
+        TEST_PROJECT
     }
 
     fn title(&self) -> String {
@@ -15,16 +13,7 @@ impl ProjectData for TestProject {
     }
 
     fn skills(&self) -> Vec<Skill> {
-        use Skill::*;
-        vec![
-            Dotnet,
-            Rust,
-            React,
-            Typescript,
-            SQL,
-            MongoDB,
-            Azure,
-        ]
+        Skill::all_skills()
     }
 
     fn status(&self) -> super::Status {
@@ -63,6 +52,11 @@ impl ProjectData for TestProject {
             \n### ~Test~
             \n#### Test
             \n##### Test
-            \n###### Test")
+            \n###### Test
+            \n```rust
+            \nlet x = Some(y);
+            \nlet v = vec!['a', 'b', 'c'];
+            \nprintln!(\"{}\", v);
+            \n```")
     }
 }

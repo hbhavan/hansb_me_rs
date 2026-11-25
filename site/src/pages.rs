@@ -3,7 +3,6 @@ pub mod devlog;
 pub mod error;
 pub mod home;
 pub mod projects;
-pub mod skills;
 
 pub use about::index::About;
 pub use devlog::content::DevLogContent;

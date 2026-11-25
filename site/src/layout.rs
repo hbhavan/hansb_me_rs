@@ -1,8 +1,8 @@
 use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
+use writ::data::skill::*;
 
 pub mod main_layout;
-
 
 use crate::layout::main_layout::MainLayout;
 use crate::pages::*;
@@ -19,8 +19,8 @@ pub enum Route {
     #[route("/devlog/:devlog_id")]
     DevLogContent { devlog_id: i32 },
 
-    #[route("/projects")]
-    Projects,
+    #[route("/projects?:skill")]
+    Projects { skill: Option<Skill> },
     #[route("/projects/:project_id")]
     ProjectContent { project_id: String },
 
@@ -36,9 +36,9 @@ impl Route {
         use Route::*;
 
         match self {
-            Home => Some(String::from("Hans Bhavan")),
+            Home => None,
             DevLog => Some(String::from("Dev Log")),
-            Projects => Some(String::from("Projects")),
+            Projects { skill: _ } => Some(String::from("Projects")),
             About => Some(String::from("About")),
             ErrorPage => Some(String::from("Error")),
             _ => None

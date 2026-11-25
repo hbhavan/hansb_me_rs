@@ -25,12 +25,16 @@ fn render_block<'a>(block: &'a Block) -> Element {
             blockquote { class: "md-block-quote", {render_content(&content)} }
         },
         CodeBlock(lang) => rsx! {
-            code { class: vec!["md-code-block", get_lang_class(lang).as_str()].join(" "),
-                {render_content(&content)}
+            pre {
+                code { class: vec!["md-code-block", get_lang_class(lang).as_str()].join(" "),
+                    {render_code(&content)}
+                }
             }
         },
         CodeSnippet => rsx! {
-            code { class: "md-code-snippet", {render_content(&content)} }
+            pre {
+                code { class: "md-code-snippet", {render_content(&content)} }
+            }
         },
         Header(size) => render_header(*size, content),
         HorizontalRule => rsx! {
@@ -103,6 +107,19 @@ fn render_header(size: usize, text: Seq<Text>) -> Element {
     }
 }
 
+fn render_code<'a>(text: &'a Seq<Text>) -> Element {
+    let content: String = text.iter()
+        .map(|t| match t.text_type {
+            TextType::LineBreak => String::from("\r"),
+            _ => t.text_content()
+        })
+        .collect();
+
+    rsx! {
+        {content}
+    }
+}
+
 fn render_text<'a>(text: &'a Text) -> Element {
     use TextType::*;
 
@@ -133,7 +150,7 @@ fn render_text<'a>(text: &'a Text) -> Element {
             a { class: "md-link", href: content }
         },
         Normal => rsx! {
-            span { class: "md-text", {content} }
+            {content}
         },
         Struck => rsx! {
             s { class: "md-struck", {content} }

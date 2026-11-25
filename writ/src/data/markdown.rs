@@ -88,7 +88,13 @@ impl MarkdownContent {
             \n### ~Test~
             \n#### Test
             \n##### Test
-            \n###### Test");
+            \n###### Test
+            \n```rust
+            \nlet x = Some(y);
+            \nlet v = vec!['a', 'b', 'c'];
+            \nprintln!(\"{}\", v);
+            \n```
+            \nTest");
 
         Self {
             content: Block::parse_string(&sample)
@@ -189,9 +195,11 @@ impl Block {
 
             (['`', '`', '`', text @ .., '`', '`', '`'], _) => (Text::from_chars(text), cur, Some(CodeSnippet)),
 
-            (['`', '`', '`'], _) => (Seq::new(), cur, Some(CodeBlock(ProgrammingLanguage::None))),
+            (['`', '`', '`'], CodeBlock(_)) => (Seq::new(), &cur.append_line_break(), None),
+            (['`', '`', '`'], _) => (Seq::new(), cur, Some(CodeBlock(ProgrammingLanguage::NoLang))),
+
             (['`', '`', '`', text @ ..], CodeBlock(lang)) => (Text::from_chars(text), &cur.append_line_break(), Some(CodeBlock(lang))),
-            (['`', '`', '`', text @ ..], _) => (Seq::new(), cur, Some(CodeBlock(ProgrammingLanguage::parse(text)))),
+            (['`', '`', '`', text @ ..], _) => (Seq::new(), cur, Some(CodeBlock(ProgrammingLanguage::parse_char(text)))),
             ([text @ .., '`', '`', '`'], CodeBlock(_)) => (Text::from_chars(text), &cur.append_line_break(), None),
 
             ([text @ ..], CodeBlock(_)) => (Text::from_chars(text), &cur.append_line_break(), None),
@@ -283,11 +291,11 @@ impl Text {
                 
     }
 
-    fn parse_chars(_chars: &[char]) -> Seq<Text> {
+    fn _parse_chars(_chars: &[char]) -> Seq<Text> {
         Seq::new()
     }
 
-    fn from_str(_s: &str) -> Seq<Text> {
+    fn _from_str(_s: &str) -> Seq<Text> {
         Seq::new()
     }
 

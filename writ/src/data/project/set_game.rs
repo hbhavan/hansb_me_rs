@@ -1,12 +1,12 @@
-use crate::utils::render::Render;
-
-use super::*;
+use super::ProjectData;
+use crate::constants::ProgrammingLanguage;
+use crate::data::*;
 
 pub struct SetGame;
 
 impl ProjectData for SetGame {
-    fn project_id(&self) -> String {
-        String::from("set")
+    fn project_id(&self) -> ProjectId {
+        SET_GAME
     }
 
     fn title(&self) -> String {
@@ -23,7 +23,8 @@ impl ProjectData for SetGame {
 
     fn skills(&self) -> Vec<Skill> {
         use Skill::*;
-        vec![Rust]
+
+        vec![Language(ProgrammingLanguage::Rust)]
     }
 
     fn status(&self) -> Status {
@@ -32,9 +33,5 @@ impl ProjectData for SetGame {
 
     fn desc(&self) -> String {
         String::from("This is set")
-    }
-
-    fn render_project(&self) -> Option<Element> {
-        Some(self.render())
     }
 }

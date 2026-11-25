@@ -56,7 +56,8 @@
 
 /* Heading */
 .heading {
-    margin-bottom: 24px;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
 }
 
 .heading+.heading {
@@ -119,6 +120,11 @@
     background-color: #1C1C1C;
 }
 
+.md-title {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+}
+
 /* Menu */
 .menu {
     border-right: var(--purple-light) 2px solid;
@@ -162,7 +168,6 @@
 
 .nav-link {
     padding-bottom: 6px;
-    position: relative;
     width: max-content;
 }
 
@@ -181,13 +186,13 @@
 
 .nav-link a:hover {
     cursor: pointer;
-    color: var(--gold-light);
+    color: var(--purple-light);
 }
 
 /* Post */
 .post-content {
-    display: flex;
     justify-content: space-evenly;
+    max-width: 72rem;
 }
 
 .post-content>article {
@@ -241,8 +246,9 @@
 
 .set-card {
     align-items: center;
+    background-color: black;
     border: solid;
-    border-color: white;
+    border-color: black;
     border-radius: 0.5rem;
     display: flex;
     font-family: 'Courier';
@@ -255,7 +261,7 @@
 }
 
 .set-card.selected {
-    background-color: var(--selection);
+    border-color: white;
 }
 
 div.set-card:hover {

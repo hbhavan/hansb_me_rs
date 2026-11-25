@@ -20,7 +20,7 @@ impl<'a> NavLink<'a> {
 fn get_nav_links<'a>() -> Vec<NavLink<'a>> {
     let home = NavLink::new(Route::Home, "Home");
     let devlog = NavLink::new(Route::DevLog, "Dev Log");
-    let projects = NavLink::new(Route::Projects, "Projects");
+    let projects = NavLink::new(Route::Projects { skill: None }, "Projects");
     let about = NavLink::new(Route::About, "About");
 
     vec![home, devlog, projects, about]

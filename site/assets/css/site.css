@@ -7,7 +7,7 @@
 
     --text-color: white;
 
-    --blue: #5387B5;
+    --blue: #005B8D;
     --blue-light: #63A2D8;
 
     --gold: #DBA453;
@@ -18,7 +18,9 @@
 
     --shadow: #000000;
 
-    --header-height: 6rem;
+    --heading-height: 6rem;
+
+    --padding-hz: 0 0.5rem 0;
 }
 
 a {
@@ -67,11 +69,11 @@ code {
 
 footer {
     background-color: var(--bg-color);
+    bottom: 0;
     min-height: max-content;
     margin-top: auto;
-    bottom: 0;
+    padding: var(--padding-hz);
     position: sticky;
-    width: 100%;
 }
 
 footer::before {
@@ -84,55 +86,52 @@ footer::before {
     width: 100%;
 }
 
-/* Header */
-h {
-    color: var(--purple);
-}
-
+/* Heading */
 h1 {
     color: var(--purple-light);
-    font-size: 3.2rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 4rem;
+    scroll-margin-top: var(--heading-height);
 }
 
 h2 {
     color: var(--purple-light);
-    font-size: 3rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 3.5rem;
+    scroll-margin-top: var(--heading-height);
 }
 
 h3 {
     color: var(--purple-light);
-    font-size: 2.8rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 2.5rem;
+    scroll-margin-top: var(--heading-height);
 }
 
 h4 {
     color: var(--purple-light);
-    font-size: 2.4rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 2rem;
+    scroll-margin-top: var(--heading-height);
 }
 
 h5 {
     color: var(--purple-light);
-    font-size: 2.2rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 1.5rem;
+    scroll-margin-top: var(--heading-height);
 }
 
 h6 {
     color: var(--purple-light);
-    font-size: 2rem;
-    scroll-margin-top: var(--header-height);
+    font-size: 1.25rem;
+    scroll-margin-top: var(--heading-height);
 }
 
+/* Header */
 header {
     background-color: var(--bg-color);
     display: flex;
-    min-height: var(--header-height);
     justify-content: space-between;
+    min-height: var(--header-height);
+    padding: var(--padding-hz);
     position: sticky;
     top: 0;
-    width: 100%;
 }
 
 header::after {
@@ -147,6 +146,7 @@ header::after {
 
 main {
     flex: 1;
+    padding: 0.5rem;
 }
 
 section {

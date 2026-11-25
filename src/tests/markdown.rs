@@ -101,7 +101,7 @@ fn code_block() {
         Seq::from_vec(vec![
             Text::new("Test", TextType::Normal),
             Text::line_break()]), 
-        BlockType::CodeBlock(ProgrammingLanguage::None)));
+        BlockType::CodeBlock(ProgrammingLanguage::NoLang)));
     let cb_2 = Seq::single(Block::with_text(
         Seq::from_vec(vec![
             Text::new("Test", TextType::Normal),

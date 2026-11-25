@@ -1,12 +1,12 @@
-use crate::pages::projects::content::ProjectData;
-use super::*;
-
+use super::ProjectData;
+use crate::constants::*;
+use crate::data::*;
 
 pub struct RPCGG;
 
 impl ProjectData for RPCGG {
-    fn project_id(&self) -> String {
-        String::from("rpc_gg")
+    fn project_id(&self) -> ProjectId {
+        RPC_GG
     }
 
     fn title(&self) -> String {
@@ -19,7 +19,7 @@ impl ProjectData for RPCGG {
 
     fn skills(&self) -> Vec<Skill> {
         use Skill::*;
-        vec![SQL, Typescript, React, Dotnet]
+        vec![Tech(Technology::React), Tech(Technology::Dotnet), Language(ProgrammingLanguage::SQL), Language(ProgrammingLanguage::Typescript)]
     }
 
     fn status(&self) -> Status {
