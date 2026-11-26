@@ -1,2 +1,0 @@
-# nix-shell -p pkg-config openssl
-{}: {}
