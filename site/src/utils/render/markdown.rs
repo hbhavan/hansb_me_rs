@@ -3,6 +3,9 @@ use writ::constants::ProgrammingLanguage;
 use writ::data::*;
 use writ::utils::seq::*;
 
+use crate::components;
+use crate::components::code_block::CodeBlock;
+
 use super::Render;
 
 impl Render for MarkdownContent {
@@ -25,16 +28,10 @@ fn render_block<'a>(block: &'a Block) -> Element {
             blockquote { class: "md-block-quote", {render_content(&content)} }
         },
         CodeBlock(lang) => rsx! {
-            pre {
-                code { class: vec!["md-code-block", get_lang_class(lang).as_str()].join(" "),
-                    {render_code(&content)}
-                }
-            }
+            components::code_block::CodeBlock { code: {content.to_string()}, lang: lang.to_string() }
         },
         CodeSnippet => rsx! {
-            pre {
-                code { class: "md-code-snippet", {render_content(&content)} }
-            }
+            components::code_block::CodeBlock { code: {content.to_string()}, lang: "auto" }
         },
         Header(size) => render_header(*size, content),
         HorizontalRule => rsx! {
@@ -135,7 +132,7 @@ fn render_text<'a>(text: &'a Text) -> Element {
             }
         },
         Code => rsx! {
-            code { class: "md-code", {content} }
+            CodeBlock { code: content, lang: "auto" }
         },
         Image(_) => rsx! {
             img { src: "", alt: content }

@@ -1,5 +1,5 @@
 [package]
-name = "hansb_me_3"
+name = "hansb_me_rs"
 version = "0.1.0"
 authors = ["Hans <hbhavan@gmail.com>"]
 edition = "2021"
@@ -15,3 +15,4 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 services = { path = "./services/" }
 site = { path = "./site/" }
 writ = { path = "./writ/" }
+

@@ -22,7 +22,7 @@ pub fn main() {
     #[cfg(feature = "server")]
     {
         println!("Migrating");
-        let _ = match services::entities::migrate() {
+        let q = match services::entities::migrate() {
             Ok(_) => println!("Migrations successfully ran"),
             Err(e) => println!("Migrations failed: {}", e)
         };
@@ -47,9 +47,9 @@ fn App() -> Element {
         }
         document::Link {
             rel: "stylesheet",
-            href: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/default.min.css",
+            href: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css",
         }
-        document::Script { src: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/highlight.min.js" }
+        document::Script { src: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" }
 
         Router::<Route> {}
     }

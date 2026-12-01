@@ -1,4 +1,4 @@
-use std::{char};
+use std::{char, fmt::Display};
 use crate::{constants::ProgrammingLanguage, utils::seq::*};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -365,5 +365,11 @@ impl Text {
             });
 
         prefix == count && suffix == count && found
+    }
+}
+
+impl Display for Text {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.text_content().as_str())
     }
 }

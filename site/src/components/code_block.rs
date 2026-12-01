@@ -22,14 +22,34 @@ impl PrgLanguage {
 }
 
 #[component]
-pub fn Code_Block(language: PrgLanguage, text: String) -> Element {
-    rsx! {
-        div {
-            class: "code-block",
-            code {
-                language: language.to_string(),
-                {text}
+pub fn CodeBlock(code: String, lang: String) -> Element {
+    let mut text = use_signal(String::new);
+    let l = lang.clone();
+
+    use_effect(use_reactive!(|(code, lang)| {
+        spawn(async move {
+            info!("Running hljs");
+            let mut hl_js = document::eval(r#"
+                const [code, lang] = await dioxus.recv();
+                // wait for the CDN script to finish loading
+                while (!window.hljs) {
+                    await new Promise(r => setTimeout(r, 50));
+                }
+                const out = hljs.highlight(code, { language: lang, ignoreIllegals: true });
+                dioxus.send(out.value);"#);
+
+            hl_js.send((code, lang)).unwrap();
+
+            match hl_js.recv::<String>().await {
+                Ok(c) => text.set(c),
+                Err(e) => info!("{}", e)
             }
+        });
+    }));
+
+    rsx! {
+        pre { class: "code-block hljs language-{l}",
+            code { dangerous_inner_html: {text} }
         }
     }
 }

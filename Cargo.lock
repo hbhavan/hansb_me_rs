@@ -2346,7 +2346,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hansb_me_3"
+name = "hansb_me_rs"
 version = "0.1.0"
 dependencies = [
  "dotenv",

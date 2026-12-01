@@ -1,15 +1,9 @@
-use dioxus::prelude::*;
+use dioxus::{core::use_before_render, prelude::*};
 use crate::components::{heading::{Heading, HeadingSize}, logo::Logo, navbar::NavBar};
 use super::Route;
 
 #[component]
 pub fn MainLayout() -> Element {
-    use_effect(move || {
-        spawn(async {
-            let _ = document::eval("hljs.highlightAll();").await;
-        });
-    });
-
     rsx! {
         Banner {}
 

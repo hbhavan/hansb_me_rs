@@ -137,21 +137,16 @@ impl<T: Clone> Seq<T> {
 }
 
 #[allow(dead_code)]
-impl Seq<String> {
-    pub fn to_string(&self) -> String {
-        self.items
-            .iter()
-            .fold(String::from(""), |acc, s| format!("{}{}", acc, s))
+impl Seq<char> {
+    pub fn to_char_seq(s: &String) -> Seq<char> {
+        Seq::from_vec(s.chars().map(|c| c).collect::<Vec<char>>())
     }
 }
 
-#[allow(dead_code)]
-impl Seq<char> {
+impl<T: Clone + ToString> Seq<T> {
     pub fn to_string(&self) -> String {
-        String::from_iter(self.items.iter().map(|c| *c))
-    }
-
-    pub fn to_char_seq(s: &String) -> Seq<char> {
-        Seq::from_vec(s.chars().map(|c| c).collect::<Vec<char>>())
+        self.items
+            .iter()
+            .fold(String::from(""), |acc, s| format!("{}{}", acc, s.to_string()))
     }
 }

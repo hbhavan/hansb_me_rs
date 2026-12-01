@@ -1,2 +1,4 @@
+cargo.features = "all"
+
 [rustfmt]
 overrideCommand = [ "dx", "fmt", "--all-code", "-f", "-" ]

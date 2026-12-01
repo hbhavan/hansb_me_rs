@@ -53,10 +53,10 @@ impl ProjectData for TestProject {
             \n#### Test
             \n##### Test
             \n###### Test
-            \n```rust
-            \nlet x = Some(y);
-            \nlet v = vec!['a', 'b', 'c'];
-            \nprintln!(\"{}\", v);
-            \n```")
+            ```rust
+            let x = Some(y);
+            let v = vec!['a', 'b', 'c'];
+            println!(\"{}\", v);
+            ```")
     }
 }
