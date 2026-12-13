@@ -19,8 +19,10 @@ pub enum Route {
     #[route("/devlog/:devlog_id")]
     DevLogContent { devlog_id: i32 },
 
+    #[route("/projects")]
+    ProjectSearch,
     #[route("/projects?:skill")]
-    Projects { skill: Option<Skill> },
+    ProjectBySkill { skill: Option<Skill> },
     #[route("/projects/:project_id")]
     ProjectContent { project_id: String },
 
@@ -38,7 +40,7 @@ impl Route {
         match self {
             Home => None,
             DevLog => Some(String::from("Dev Log")),
-            Projects { skill: _ } => Some(String::from("Projects")),
+            ProjectSearch | ProjectBySkill { .. } => Some(String::from("Projects")),
             About => Some(String::from("About")),
             ErrorPage => Some(String::from("Error")),
             _ => None

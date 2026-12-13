@@ -1,12 +1,3 @@
-/* App-wide styling */
-#main {
-    align-items: stretch;
-    display: flex;
-    flex-direction: column;
-    flex-flow: column;
-    min-height: 100vh;
-}
-
 /* Home Page */
 #home-headshot {
     display: flex;
@@ -22,6 +13,6 @@
 }
 
 #home-headshot * h3 {
-    color: var(--text-color);
+    color: var(--color-heading-sub);
     margin-top: 0rem;
 }

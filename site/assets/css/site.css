@@ -1,155 +1,182 @@
 :root {
-    --base-color: #FFFFFF;
-    --bg-color: #1C1C1C;
-    --bg-color-dark: #515151;
+    /*
+     COLORS
+    */
+    /* Background colors*/
+    --color-bg: #1C1C1C;
+    --color-bg-dark: #515151;
 
-    --selection: #565656;
+    /* Text colors */
+    --color-text: #FFF2E0;
 
-    --text-color: white;
+    --color-blue-1: #0088c7;
+    --color-blue-2: #63A2D8;
+    --color-blue-3: #9CC4E2;
 
-    --blue: #005B8D;
-    --blue-light: #63A2D8;
+    --color-gold-1: #DBA453;
+    --color-gold-2: #FFCC84;
+    --color-gold-3: #FFE1B7;
 
-    --gold: #DBA453;
-    --gold-light: #FFCC84;
+    --color-purple-1: #8484FF;
+    --color-purple-2: #BEBAFF;
+    --color-purple-3: #E9E8FF;
 
-    --purple: #8484FF;
-    --purple-light: #BEBAFF;
+    /* Heading colors */
+    --color-heading: var(--color-purple-1);
+    --color-heading-sub: var(--color-gold-3);
 
-    --shadow: #000000;
+    /* Misc colors */
+    --color-border: var(--color-text);
+    --color-selection: #565656;
+    --color-shadow: #000000;
 
-    --heading-height: 6rem;
+    /*
+     HEIGHTS
+    */
+    --height-heading: 6rem;
 
+    /*
+     PADDINGS
+    */
     --padding-hz: 0 0.5rem 0;
+
+    /*
+     FONTS
+    */
+    --font-base: "Martel";
+    --font-heading: "IBM Plex Serif", fangsong, serif;
+    --font-monospace: "Hibur Mono", monospace;
+    --font-nav: var(--font-heading);
+
+    --font-size-logo: 2.5rem;
+    --font-size-nav-link: 2rem;
+
+    /*
+     TRANSITIONS
+    */
+    --transition-color-ease: color 0.2s ease;
+}
+
+html {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
 }
 
 a {
     text-decoration: none;
-    color: var(--purple);
+    color: var(--color-purple-1);
 }
 
 article {
     height: 100%;
+    grid-column: 2;
+    padding: 0.5rem;
+    padding-left: clamp(1vw, 1vw, 5vw);
+    width: clamp(40rem, 50vw, 100%);
 }
 
 /* Body */
 body {
-    background-color: var(--bg-color);
-    color: var(--base-color);
-    font-family: 'Helvetica', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 20px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-base);
+    font-style: normal;
     margin: 0;
 }
 
 button {
     border: solid;
     border-width: 0.125rem;
-    border-color: var(--purple);
+    border-color: var(--color-purple-1);
     border-radius: 0.5rem;
-    background-color: var(--bg-color);
+    background-color: var(--color-bg);
     color: white;
     font-size: 1rem;
 }
 
 button.selected {
-    background-color: var(--selection);
+    background-color: var(--color-selection);
     pointer-events: none;
 }
 
 button:hover {
-    background-color: var(--purple-light);
-    color: var(--bg-color);
+    background-color: var(--color-purple-2);
+    color: var(--color-bg);
 }
 
 /* Code */
 code {
-    /* color: var(--gold-light); */
     white-space: pre;
 }
 
-footer {
-    background-color: var(--bg-color);
-    bottom: 0;
-    min-height: max-content;
-    margin-top: auto;
-    padding: var(--padding-hz);
-    position: sticky;
-}
-
-footer::before {
-    background: var(--purple-light);
-    content: '';
-    height: 2px;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100%;
+pre,
+code {
+    font-family: var(--font-monospace);
 }
 
 /* Heading */
 h1 {
-    color: var(--purple-light);
     font-size: 4rem;
-    scroll-margin-top: var(--heading-height);
 }
 
 h2 {
-    color: var(--purple-light);
     font-size: 3.5rem;
-    scroll-margin-top: var(--heading-height);
 }
 
 h3 {
-    color: var(--purple-light);
     font-size: 2.5rem;
-    scroll-margin-top: var(--heading-height);
 }
 
 h4 {
-    color: var(--purple-light);
     font-size: 2rem;
-    scroll-margin-top: var(--heading-height);
 }
 
 h5 {
-    color: var(--purple-light);
     font-size: 1.5rem;
-    scroll-margin-top: var(--heading-height);
 }
 
 h6 {
-    color: var(--purple-light);
-    font-size: 1.25rem;
-    scroll-margin-top: var(--heading-height);
+    font-size: 1.375rem;
 }
 
 /* Header */
 header {
-    background-color: var(--bg-color);
+    background-color: var(--color-bg);
     display: flex;
+    font-size: clamp(2rem, 2rem, 10%);
     justify-content: space-between;
-    min-height: var(--header-height);
+    min-height: min-content;
     padding: var(--padding-hz);
     position: sticky;
     top: 0;
 }
 
 header::after {
-    background: var(--purple-light);
+    background: var(--color-purple-2);
     bottom: 0;
     content: '';
-    height: 2px;
+    height: 0.125rem;
     left: 0;
     position: absolute;
     width: 100%;
 }
 
-main {
-    flex: 1;
-    padding: 0.5rem;
+html {
+    font-size: clamp(0.625rem, 50vw, 1rem);
 }
 
-section {
-    color: var(--base-color);
-    font-size: 1.2rem;
+main {
+    display: flex;
+    align-items: stretch;
+    flex: auto;
+    min-height: 100vh;
+}
+
+p {
+    font-size: 1.25rem;
 }

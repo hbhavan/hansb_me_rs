@@ -20,7 +20,7 @@ impl<'a> NavLink<'a> {
 fn get_nav_links<'a>() -> Vec<NavLink<'a>> {
     let home = NavLink::new(Route::Home, "Home");
     let devlog = NavLink::new(Route::DevLog, "Dev Log");
-    let projects = NavLink::new(Route::Projects { skill: None }, "Projects");
+    let projects = NavLink::new(Route::ProjectSearch, "Projects");
     let about = NavLink::new(Route::About, "About");
 
     vec![home, devlog, projects, about]
@@ -33,9 +33,7 @@ pub fn NavBar() -> Element {
     rsx! {
         nav { class: "nav-bar",
             for nav_link in nav_links {
-                div { class: "nav-link",
-                    Link { to: nav_link.route, {nav_link.text} }
-                }
+                Link { class: "nav-link", to: nav_link.route, {nav_link.text} }
             }
         }
     }

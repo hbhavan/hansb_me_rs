@@ -23,7 +23,7 @@ impl PrgLanguage {
 
 #[component]
 pub fn CodeBlock(code: String, lang: String) -> Element {
-    let mut text = use_signal(String::new);
+    let mut text = use_signal(|| code.clone());
     let l = lang.clone();
 
     use_effect(use_reactive!(|(code, lang)| {

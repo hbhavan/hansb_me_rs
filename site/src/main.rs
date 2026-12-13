@@ -22,7 +22,7 @@ pub fn main() {
     #[cfg(feature = "server")]
     {
         println!("Migrating");
-        let q = match services::entities::migrate() {
+        let _ = match services::migrate::migrate() {
             Ok(_) => println!("Migrations successfully ran"),
             Err(e) => println!("Migrations failed: {}", e)
         };
@@ -36,21 +36,43 @@ pub fn main() {
 fn App() -> Element {
     rsx! {
         document::Link { rel: "icon", href: FAVICON }
-        document::Link { rel: "stylesheet", href: SITE_CSS }
-        document::Link { rel: "stylesheet", href: COMPONENT_CSS }
-        document::Link { rel: "stylesheet", href: CUSTOM_CSS }
+
+        Fonts { }
+        Scripts { }
+        Styles { }
+
+        Router::<Route> {}
+    }
+}
+
+#[component]
+fn Fonts() -> Element {
+    rsx! {
         document::Link { rel: "preconnect", href: "https://fonts.googleapis.com" }
         document::Link { rel: "preconnect", href: "https://fonts.gstatic.com" }
         document::Link {
             rel: "stylesheet",
-            href: "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+            href: "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Martel:wght@200;300;400;600;700;800;900&display=swap"
         }
+    }
+}
+
+#[component]
+fn Scripts() -> Element {
+    rsx! {
         document::Link {
             rel: "stylesheet",
-            href: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css",
+            href: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/horizon-dark.min.css",
         }
         document::Script { src: "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" }
+    }
+}
 
-        Router::<Route> {}
+#[component]
+fn Styles() -> Element {
+    rsx! {
+        document::Link { rel: "stylesheet", href: SITE_CSS }
+        document::Link { rel: "stylesheet", href: COMPONENT_CSS }
+        document::Link { rel: "stylesheet", href: CUSTOM_CSS }
     }
 }

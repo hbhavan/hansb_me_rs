@@ -7,7 +7,14 @@ use crate::{
 };
 
 #[component]
-pub fn Projects(skill: Option<Skill>) -> Element {
+pub fn ProjectSearch() -> Element {
+    rsx! {
+        ProjectBySkill { skill: None }
+    }
+}
+
+#[component]
+pub fn ProjectBySkill(skill: Option<Skill>) -> Element {
     let mut projects = use_signal(|| project_listings());
 
     use_effect(move || {

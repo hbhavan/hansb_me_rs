@@ -8,8 +8,6 @@ pub fn MainLayout() -> Element {
         Banner {}
 
         Content {}
-
-        Footer {}
     }
 }
 
@@ -34,9 +32,13 @@ fn Content() -> Element {
 
     rsx! {
         main {
-            {title}
+            div { class: "main-col" }
+            article { class: "main-col",
+                {title}
 
-            Outlet::<Route> {}
+                Outlet::<Route> {}
+            }
+            div { class: "main-col" }
         }
     }
 }

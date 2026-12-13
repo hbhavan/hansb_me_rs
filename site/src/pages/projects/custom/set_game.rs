@@ -14,9 +14,7 @@ pub fn set_game() -> Element {
 
     rsx! {
         div { class: "set-container",
-            div {
-                Heading { text: "Set", size: HeadingSize::Medium }
-            }
+            Heading { text: "Set", size: HeadingSize::Medium }
             div { class: "set-score", "Score: {set.read().score.to_string()}" }
             div { class: "set-header",
                 div {
@@ -35,7 +33,6 @@ pub fn set_game() -> Element {
                 div {
                     button { onclick: move |_| on_submit(&mut set.write()), "Submit" }
                     button { onclick: move |_| on_clear(&mut set.write()), "Clear" }
-                    button { onclick: move |_| test_board(&mut set.write()), "Check" }
                 }
 
                 div { class: "set-difficulty-buttons",
@@ -65,7 +62,7 @@ pub fn set_game() -> Element {
 
 impl Render for Card {
     fn render(&self) -> Element {
-        let color = self.color.get_color();
+        let color = get_card_color(self);
         let desc = self.desc();
 
         rsx! {
@@ -77,6 +74,16 @@ impl Render for Card {
         }
     }
 }
+
+fn get_card_color(card: &Card) -> String {
+    match card.color {
+        Color::Blue => String::from("text-blue"),
+        Color::Purple => String::from("text-purple"),
+        Color::Gold => String::from("text-gold"),
+        Color::Blank => String::from("")
+    }
+}
+
 
 fn on_submit(set: &mut Set) {
     set.submit()
@@ -120,20 +127,4 @@ fn on_difficulty_click(set: &mut Set, difficulty: Difficulty) {
     *set = Set::new(difficulty);
 
     set.initialize()
-}
-
-fn test_board(set: &mut Set) {
-    let mut distinct: Vec<Card> = vec![];
-    let mut duplicates: Vec<Card> = vec![];
-
-    for card in set.board.iter() {
-        if distinct.contains(card) {
-            duplicates.push(card.clone());
-        } else {
-            distinct.push(card.clone());
-        }
-    }
-
-    info!("Distinct: {x}", x = distinct.len());
-    info!("Duplicates: {y}", y = duplicates.len());
 }

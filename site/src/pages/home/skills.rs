@@ -11,7 +11,7 @@ pub fn SkillSet() -> Element {
         .map(|(i, x)| Listing::new(
             i.to_string(),
             x.to_string(),
-            Route::Projects { skill: Some(x.clone()) }
+            Route::ProjectBySkill { skill: Some(x.clone()) }
         ))
         .collect::<Vec<_>>();
 
