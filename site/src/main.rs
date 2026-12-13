@@ -22,7 +22,7 @@ pub fn main() {
     #[cfg(feature = "server")]
     {
         println!("Migrating");
-        let _ = match services::migrate::migrate() {
+        let _ = match services::entities::migrate() {
             Ok(_) => println!("Migrations successfully ran"),
             Err(e) => println!("Migrations failed: {}", e)
         };

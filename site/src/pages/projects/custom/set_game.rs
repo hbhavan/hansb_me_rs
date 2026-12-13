@@ -15,21 +15,8 @@ pub fn set_game() -> Element {
     rsx! {
         div { class: "set-container",
             Heading { text: "Set", size: HeadingSize::Medium }
-            div { class: "set-score", "Score: {set.read().score.to_string()}" }
-            div { class: "set-header",
-                div {
-                    match set.read().game_state() {
-                        GameState::Ongoing(msg) => rsx! {
-                            span { {msg} }
-                        },
-                        GameState::Concluded => rsx! {
-                            span { "YOU WIN" }
-                        },
-                        GameState::Forfeit => rsx! {
-                            span { "YOU LOSE" }
-                        },
-                    }
-                }
+            section { class: "set-header",
+                div { class: "set-score", "Score: {set.read().score.to_string()}" }
                 div {
                     button { onclick: move |_| on_submit(&mut set.write()), "Submit" }
                     button { onclick: move |_| on_clear(&mut set.write()), "Clear" }
@@ -46,7 +33,7 @@ pub fn set_game() -> Element {
                 }
             }
 
-            div { class: "set-board",
+            section { class: "set-board",
                 for (i, card) in set.read().board.iter().enumerate() {
                     div {
                         class: vec!["set-card", card_selected(&set.read(), i), is_blank(card)].join(" "),

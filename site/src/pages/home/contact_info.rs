@@ -5,11 +5,13 @@ use crate::components::{Heading, HeadingSize};
 #[component]
 pub fn ContactInfo() -> Element {
     rsx! {
-        div { id: "home-contact-info",
+        section { id: "home-contact-info",
             Heading { size: HeadingSize::MedSmall, text: "Contact" }
-            for contact in Contact::get_contacts() {
-                div {
-                    a { href: contact.get_link(), {contact.to_string()} }
+            ul {
+                for contact in Contact::get_contacts() {
+                    li {
+                        a { href: contact.get_link(), {contact.to_string()} }
+                    }
                 }
             }
         }

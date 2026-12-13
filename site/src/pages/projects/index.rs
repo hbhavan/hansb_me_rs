@@ -26,9 +26,7 @@ pub fn ProjectBySkill(skill: Option<Skill>) -> Element {
             div {
                 //Search { on_search_change: move |e| filter(&mut projects.write(), project_listings(), e) }
             }
-            article {
-                Listings { listings: projects.read().clone() }
-            }
+            Listings { listings: projects.read().clone() }
             div {}
         }
     }

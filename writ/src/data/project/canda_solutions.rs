@@ -23,7 +23,7 @@ impl ProjectData for CandaSolutions {
     }
 
     fn status(&self) -> super::Status {
-        super::Status::ongoing(2023, 10)
+        super::Status::concluded((2023, 9), (2026, 9))
     }
 
     fn project_type(&self) -> super::ProjectType {

@@ -16,14 +16,15 @@ pub fn SkillSet() -> Element {
         .collect::<Vec<_>>();
 
     rsx! {
-        div { id: "home-skillset",
+        section { id: "home-skillset",
             Heading { size: HeadingSize::MedSmall, text: "Skills" }
-            for skill_listing in skill_listings.iter() {
-                li {
-                    ListingLink { listing: skill_listing.clone() }
+            ul {
+                for skill_listing in skill_listings.iter() {
+                    li {
+                        ListingLink { listing: skill_listing.clone() }
+                    }
                 }
             }
-
         }
     }
 }

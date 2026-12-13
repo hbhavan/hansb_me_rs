@@ -21,6 +21,9 @@
     --color-purple-2: #BEBAFF;
     --color-purple-3: #E9E8FF;
 
+    /* Button colors */
+    --color-button-text: var(--color-text);
+
     /* Heading colors */
     --color-heading: var(--color-purple-1);
     --color-heading-sub: var(--color-gold-3);
@@ -48,8 +51,8 @@
     --font-monospace: "Hibur Mono", monospace;
     --font-nav: var(--font-heading);
 
-    --font-size-logo: 2.5rem;
-    --font-size-nav-link: 2rem;
+    --font-size-logo: 2em;
+    --font-size-nav-link: 1.125em;
 
     /*
      TRANSITIONS
@@ -57,14 +60,10 @@
     --transition-color-ease: color 0.2s ease;
 }
 
-html {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 *, *::before, *::after {
     box-sizing: inherit;
+    margin: 0;
+    padding: 0;
 }
 
 a {
@@ -74,10 +73,9 @@ a {
 
 article {
     height: 100%;
-    grid-column: 2;
-    padding: 0.5rem;
-    padding-left: clamp(1vw, 1vw, 5vw);
-    width: clamp(40rem, 50vw, 100%);
+    width: 100%;
+    max-width: clamp(75vw, 48rem, 48rem);
+    padding: 0 0.75rem;
 }
 
 /* Body */
@@ -95,18 +93,19 @@ button {
     border-color: var(--color-purple-1);
     border-radius: 0.5rem;
     background-color: var(--color-bg);
-    color: white;
-    font-size: 1rem;
-}
+    color: var(--color-button-text);
+    font-size: 1em;
+    padding: 0.125em;
 
-button.selected {
-    background-color: var(--color-selection);
-    pointer-events: none;
-}
+    &.selected {
+	background-color: var(--color-selection);
+	pointer-events: none;
+    }
 
-button:hover {
-    background-color: var(--color-purple-2);
-    color: var(--color-bg);
+    &:hover {
+	background-color: var(--color-purple-2);
+	color: var(--color-bg);
+    }
 }
 
 /* Code */
@@ -121,62 +120,70 @@ code {
 
 /* Heading */
 h1 {
-    font-size: 4rem;
+    font-size: 2.5em;
 }
 
 h2 {
-    font-size: 3.5rem;
+    font-size: 2.25em;
 }
 
 h3 {
-    font-size: 2.5rem;
+    font-size: 2.125em;
 }
 
 h4 {
-    font-size: 2rem;
+    font-size: 2em;
 }
 
 h5 {
-    font-size: 1.5rem;
+    font-size: 1.875em;
 }
 
 h6 {
-    font-size: 1.375rem;
+    font-size: 1.75em;
 }
 
 /* Header */
 header {
     background-color: var(--color-bg);
     display: flex;
-    font-size: clamp(2rem, 2rem, 10%);
+    flex-wrap: wrap;
+    font-size: clamp(1rem, 3vw, 10%);
     justify-content: space-between;
     min-height: min-content;
     padding: var(--padding-hz);
     position: sticky;
     top: 0;
-}
 
-header::after {
-    background: var(--color-purple-2);
-    bottom: 0;
-    content: '';
-    height: 0.125rem;
-    left: 0;
-    position: absolute;
-    width: 100%;
+    &::after {
+	background: var(--color-gold-3);
+	bottom: 0;
+	content: '';
+	height: 0.125rem;
+	left: 0;
+	position: absolute;
+	width: 100%;
+    }
 }
 
 html {
-    font-size: clamp(0.625rem, 50vw, 1rem);
+    box-sizing: border-box;
+    font-size: clamp(0.875rem, 1.5vw, 2rem);
+    margin: 0;
+    padding: 0;
 }
 
 main {
     display: flex;
     align-items: stretch;
-    flex: auto;
-    min-height: 100vh;
+    
+    &>div,
+    &>article { 
+	flex: auto;
+    }
 }
 
-p {
-    font-size: 1.25rem;
+ol, ul {
+    list-style: none;
 }
+

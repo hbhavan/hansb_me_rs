@@ -1,15 +1,7 @@
 use chrono::NaiveDate;
 
 use crate::data::{
-    canda_solutions::CandaSolutions,
-    capgemini::Capgemini,
-    cognizant::Cognizant,
-    markdown::MarkdownContent,
-    rpc_bot::RPCBot,
-    rpc_gg::RPCGG,
-    set_game::SetGame,
-    skill::Skill,
-    test::TestProject};
+    brown_advisory::BrownAdvisory, canda_solutions::CandaSolutions, capgemini::Capgemini, cognizant::Cognizant, markdown::MarkdownContent, rpc_bot::RPCBot, rpc_gg::RPCGG, set_game::SetGame, skill::Skill, test::TestProject};
 
 #[derive(Clone, PartialEq)]
 pub struct ProjectId(pub &'static str);
@@ -52,6 +44,7 @@ impl Project {
 
     pub fn get_projects() -> Vec<Box<dyn ProjectData>> {
         vec![
+            Box::new(BrownAdvisory),
             Box::new(CandaSolutions),
             Box::new(Capgemini),
             Box::new(Cognizant),
@@ -131,6 +124,7 @@ impl Status {
     }
 }
 
+pub const BROWN_ADVISORY: ProjectId = ProjectId("brown_adviosry");
 pub const CANDA_SOLUTIONS: ProjectId = ProjectId("canda_solutions");
 pub const CAPGEMINI: ProjectId = ProjectId("capgemini");
 pub const COGNIZANT: ProjectId = ProjectId("cognizant");
@@ -139,6 +133,7 @@ pub const RPC_GG: ProjectId = ProjectId("rpc_gg");
 pub const TEST_PROJECT: ProjectId = ProjectId("test");
 pub const SET_GAME: ProjectId = ProjectId("set_game");
 
+pub mod brown_advisory;
 pub mod canda_solutions;
 pub mod capgemini;
 pub mod cognizant;

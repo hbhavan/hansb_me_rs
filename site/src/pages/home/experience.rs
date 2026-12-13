@@ -7,13 +7,17 @@ use crate::components::{Heading, HeadingSize};
 #[component]
 pub fn Experience() -> Element {
     rsx !{
-        div { id: "home-experience",
+        section { id: "home-experience",
             Heading { size: HeadingSize::MedSmall, text: "Experience" }
-            for experience in get_professional_experience() {
-                div { key: "{experience.project_id.0}",
-                    div {
-                        strong { {experience.title.clone()} }
-                        span { " {experience.start_date} - {experience.get_end_date()}" }
+            ol {
+                for experience in get_professional_experience() {
+                    li { key: "{experience.project_id.0}",
+                        div {
+                            strong { class:"text-purple-light",
+                                "{experience.title}: "
+                            }
+                            span { "{experience.get_start_date()} => {experience.get_end_date()}" }
+                        }
                     }
                 }
             }
@@ -29,9 +33,15 @@ struct ProjessionalExperience {
 }
 
 impl ProjessionalExperience {
+    const DATE_FMT: &str = "%B, %C%y";
+
+    pub fn get_start_date(&self) -> String {
+        self.start_date.format(Self::DATE_FMT).to_string()
+    }
+
     pub fn get_end_date(&self) -> String {
         match self.end_date {
-            Some(ed) => ed.to_string(),
+            Some(ed) => ed.format(Self::DATE_FMT).to_string(),
             None => String::from("PRESENT")
         }
     }

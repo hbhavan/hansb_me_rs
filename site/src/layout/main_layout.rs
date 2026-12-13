@@ -42,13 +42,3 @@ fn Content() -> Element {
         }
     }
 }
-
-
-#[component]
-fn Footer() -> Element {
-    rsx! {
-        footer {
-            div { class: "footer-container", Logo {} }
-        }
-    }
-}

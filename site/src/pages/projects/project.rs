@@ -12,7 +12,7 @@ pub fn ProjectContent(project_id: String) -> Element {
         //let menu = p.desc.to_menu();
 
         rsx! {
-            div { class: "post-content",
+            article { class: "post-content",
                 div {
                     //Menu { menu }
                 }

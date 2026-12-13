@@ -1,3 +1,5 @@
+use std::ops::Deref;
+
 use dioxus::prelude::*;
 
 use crate::components::*;
@@ -6,7 +8,7 @@ use crate::layout::Route;
 #[component]
 pub fn DevLog() -> Element {
     rsx! {
-        div { DevLogListings {} }
+        DevLogListings { }
     }
 }
 
@@ -14,7 +16,7 @@ pub fn DevLog() -> Element {
 fn DevLogListings() -> Element {
     let devlog_listings = use_resource(get_devlog_listings);
 
-    let curr = match &* devlog_listings.read() {
+    let curr = match devlog_listings.read().deref() {
         Some(Ok(l)) => l.clone(),
         _ => vec![]
     };

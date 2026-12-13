@@ -1,9 +1,12 @@
+use crate::components::heading::*;
 use dioxus::prelude::*;
 
 #[component]
 pub fn Bio() -> Element {
     rsx! {
-        div { id: "home-bio",
+        section { id: "home-bio",
+            Heading { size: HeadingSize::Big, text: "Hans Bhavan" }
+            Heading { size: HeadingSize::MedBig, text: "Software Engieneering" }
             p { {bio()} }
         }
     }
