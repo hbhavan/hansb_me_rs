@@ -6,7 +6,7 @@ pub fn Bio() -> Element {
     rsx! {
         section { id: "home-bio",
             Heading { size: HeadingSize::Big, text: "Hans Bhavan" }
-            Heading { size: HeadingSize::MedBig, text: "Software Engieneering" }
+            Heading { size: HeadingSize::MedBig, text: "Software Engineering" }
             p { {bio()} }
         }
     }

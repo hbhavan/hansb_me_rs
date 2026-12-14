@@ -1,0 +1,36 @@
+#home-skills {
+    border: var(--border-standard);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+
+    &>.heading {
+	text-align: center;
+    }
+
+    &>#home-skill-set {
+	display: inherit;
+	column-gap: 2rem;
+	flex-direction: row;
+	justify-content: space-evenly;
+	padding: var(--padding-standard);
+    }
+
+    & div.text-blue-light * {
+	color: var(--color-blue-2);
+    }
+
+    & div.text-gold-light * {
+	color: var(--color-gold-2);
+    }
+
+    & .home-skill-set {
+	width: 50%;
+    }
+
+    & ul {
+	display: flex;
+	flex-direction: column;
+    }
+}

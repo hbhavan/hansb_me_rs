@@ -34,6 +34,12 @@
     --color-shadow: #000000;
 
     /*
+     BORDERS
+    */
+    --border-standard: var(--color-purple-2) 1px solid;
+    --border-radius: 0.5rem;
+
+    /*
      HEIGHTS
     */
     --height-heading: 6rem;
@@ -41,6 +47,7 @@
     /*
      PADDINGS
     */
+    --padding-standard: 0.5rem;
     --padding-hz: 0 0.5rem 0;
 
     /*
@@ -69,12 +76,16 @@
 a {
     text-decoration: none;
     color: var(--color-purple-1);
+
+    &:hover {
+	text-decoration: underline;
+    }
 }
 
 article {
     height: 100%;
     width: 100%;
-    max-width: clamp(75vw, 48rem, 48rem);
+    max-width: clamp(65vw, 48rem, 48rem);
     padding: 0 0.75rem;
 }
 
@@ -120,27 +131,27 @@ code {
 
 /* Heading */
 h1 {
-    font-size: 2.5em;
-}
-
-h2 {
     font-size: 2.25em;
 }
 
-h3 {
-    font-size: 2.125em;
-}
-
-h4 {
-    font-size: 2em;
-}
-
-h5 {
+h2 {
     font-size: 1.875em;
 }
 
+h3 {
+    font-size: 1.725em;
+}
+
+h4 {
+    font-size: 1.5em;
+}
+
+h5 {
+    font-size: 1.375em;
+}
+
 h6 {
-    font-size: 1.75em;
+    font-size: 1.25em;
 }
 
 /* Header */
@@ -187,3 +198,6 @@ ol, ul {
     list-style: none;
 }
 
+section {
+	margin-bottom: 1em;
+}

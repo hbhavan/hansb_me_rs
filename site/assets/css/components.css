@@ -5,14 +5,14 @@
 
 /* Code */
 .code-block {
-    border: var(--color-purple-2) 1px solid;
+    border: var(--border-standard);
     border-radius: 0.5rem;
     box-shadow: 0.5rem 0.5rem 0.5rem var(--color-shadow);
     padding: 1.25rem;
 }
 
 .code-snippet {
-    border: var(--color-purple-2) 1px solid;
+    border: var(--border-standard);
     border-radius: 0.5rem;
     box-shadow: 0.5rem 0.5rem 0.5rem var(--color-shadow);
     padding: 0.75rem;
@@ -23,6 +23,10 @@
     color: var(--color-heading);
     font-family: var(--font-heading);
     scroll-margin-top: var(--height-heading);
+
+    &+& {
+	margin-top: 0.5rem;
+    }
 }
 
 /* Listing */
@@ -39,6 +43,10 @@
     font-size: var(--font-size-logo);
     font-weight: 600;
     font-style: italic;
+
+    button& {
+
+    }
 }
 
 button.logo {

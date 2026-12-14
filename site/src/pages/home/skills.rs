@@ -5,7 +5,23 @@ use crate::{components::{Listing, ListingLink, Heading, HeadingSize}, layout::Ro
 
 #[component]
 pub fn SkillSet() -> Element {
-    let skill_listings = Skill::all_skills()
+    let languages = Skill::languages();
+    let technologies = Skill::technologies();
+
+    rsx! {
+        section { id: "home-skills",
+            Heading { size: HeadingSize::MedSmall, text: "Skills" },
+            div { id: "home-skill-set",
+                SkillList { title: "Languages", skills: languages, color: "text-blue-light" },
+                SkillList { title: "Technologies", skills: technologies, color: "text-gold-light" }
+            }
+        }
+    }
+}
+
+#[component]
+fn SkillList(title: String, skills: Vec<Skill>, color: String) -> Element {
+    let skill_listings = skills
         .iter()
         .enumerate()
         .map(|(i, x)| Listing::new(
@@ -15,10 +31,13 @@ pub fn SkillSet() -> Element {
         ))
         .collect::<Vec<_>>();
 
+    let class = format!("home-skill-list {}", color);
+
     rsx! {
-        section { id: "home-skillset",
-            Heading { size: HeadingSize::MedSmall, text: "Skills" }
-            ul {
+        div { class: class,
+            Heading { size: HeadingSize::Tiny, text: title },
+            hr { }
+            ul { 
                 for skill_listing in skill_listings.iter() {
                     li {
                         ListingLink { listing: skill_listing.clone() }
